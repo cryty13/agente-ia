@@ -1,0 +1,62 @@
+<!doctype html>
+<!--
+  Página de teste do chat, servida pela ponte de teste em http://localhost:8993.
+  Abra em várias abas para ver a fila (com PONTE_MAX_ATIVOS=1, por exemplo).
+-->
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agente-ia · chat de teste</title>
+<style>
+  body { font: 15px system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+  h1 { font-size: 18px; margin-bottom: .25rem; }
+  #estado { color: #888; font-size: 13px; margin-bottom: .75rem; }
+  #log { border: 1px solid #ccc; border-radius: 8px; padding: .75rem; height: 380px; overflow-y: auto; white-space: pre-wrap; }
+  #log div { margin-bottom: .5rem; }
+  .sis { color: #888; font-size: 13px; }
+  .eu { color: #185fa5; }
+  form { display: flex; gap: .5rem; margin-top: .75rem; }
+  input[type=text] { flex: 1; padding: .5rem; font-size: 15px; }
+  button { padding: .5rem 1rem; }
+</style>
+<h1>agente-ia · chat de teste</h1>
+<div id="estado">conectando…</div>
+<div id="log"></div>
+<form id="f"><input id="q" type="text" placeholder="Pergunte algo" maxlength="500" disabled><button id="enviar" disabled>Enviar</button></form>
+<script>
+const url = (location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/api/v1/agent/chat';
+const log = document.getElementById('log'), q = document.getElementById('q'), enviar = document.getElementById('enviar');
+const estado = document.getElementById('estado');
+let ws, resposta = null;
+function linha(texto, cls) { const d = document.createElement('div'); d.className = cls || ''; d.textContent = texto; log.append(d); log.scrollTop = 1e9; return d; }
+function pode(sim) { q.disabled = enviar.disabled = !sim; if (sim) q.focus(); }
+
+function conectar() {
+  ws = new WebSocket(url);
+  ws.onclose = e => { estado.textContent = 'desconectado (' + e.code + ') · recarregue a página para entrar de novo'; pode(false); };
+  ws.onmessage = e => {
+    const m = JSON.parse(e.data);
+    switch (m.type) {
+      case 'admitted': estado.textContent = 'conectado · pode perguntar'; pode(true); break;
+      case 'waiting':  estado.textContent = 'na fila: você é o ' + m.position + 'º'; break;
+      case 'busy':     estado.textContent = 'muita gente agora, tente mais tarde'; break;
+      case 'online':   estado.textContent = 'agente online'; break;
+      case 'offline':  estado.textContent = 'agente offline: o worker não está conectado na ponte'; resposta = null; pode(true); break;
+      case 'thinking': resposta = linha('…', ''); pode(false); break;
+      case 'chunk':    if (resposta) { if (resposta.textContent === '…') resposta.textContent = ''; resposta.textContent += m.text; } log.scrollTop = 1e9; break;
+      case 'done':     resposta = null; pode(true); break;
+      case 'error':    linha('erro: ' + m.code, 'sis'); resposta = null; pode(m.code !== 'not_admitted'); break;
+      case 'closed':   linha('fechado pela ponte: ' + m.code, 'sis'); break;
+      default:         linha(JSON.stringify(m), 'sis');
+    }
+  };
+}
+document.getElementById('f').onsubmit = e => {
+  e.preventDefault();
+  if (!q.value.trim()) return;
+  linha('você: ' + q.value, 'eu');
+  ws.send(JSON.stringify({ type: 'question', text: q.value }));
+  q.value = '';
+};
+conectar();
+</script>

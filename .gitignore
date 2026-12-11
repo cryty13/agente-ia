@@ -1,0 +1,29 @@
+# ===== Dados pessoais: NUNCA vão para o git (o repositório é público) =====
+
+# O que o agente sabe sobre o Willian (currículo, experiência, contato...).
+# No repositório vai só o modelo em branco: conhecimento.exemplo/
+/conhecimento/
+
+# As perguntas de teste com as respostas esperadas sobre o Willian.
+# No repositório vai só a versão genérica: evals/casos.exemplo.json
+/evals/casos.json
+/evals/resultados/
+
+# Configuração com tokens (produção e local). Só o .env.example vai.
+.env
+.env.*
+!.env.example
+
+# Gerados pelo agente em uso: conversas de visitantes, recados (nome e e-mail
+# de quem escreveu), traces, logs do Ollama e vetores da base pessoal.
+/logs/
+/recados/
+/.cache/
+
+# Anotações pessoais de estudo
+/leia.md
+/arquitetura_agente_ia_tecnologias.svg
+
+# ===== Outros =====
+/bin/
+.DS_Store
