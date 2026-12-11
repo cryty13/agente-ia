@@ -5,7 +5,7 @@
 // pessoal, sem IP fixo: o worker conecta PARA FORA na ponte, e o site também conecta nela.
 //
 // Este pacote é a mesma lógica da apps-api (fila, limites, timeouts, repasse por session_id),
-// sem banco e sem o resto da API, e serve de implementação de referência do PROTOCOLO.md.
+// sem banco e sem o resto da API, e serve de implementação de referência do docs/protocolo.md.
 // O worker não sabe a diferença: o contrato é o mesmo.
 package ponte
 

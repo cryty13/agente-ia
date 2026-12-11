@@ -3,7 +3,7 @@
 // A ponte é a API que fica entre o site e o worker: recebe os visitantes, controla a fila
 // e repassa as mensagens. Em produção, a ponte deste projeto é a apps-api
 // (github.com/cryty13/apps-api); para testar sem ela, existe a cmd/ponte-teste.
-// Quem for usar a própria API como ponte implementa este contrato: ver PROTOCOLO.md.
+// Quem for usar a própria API como ponte implementa este contrato: ver docs/protocolo.md.
 //
 // O worker (internal/relay) e a ponte de teste (internal/ponte) usam estes mesmos tipos.
 package protocolo

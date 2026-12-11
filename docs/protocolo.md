@@ -1,5 +1,7 @@
 # Protocolo da ponte
 
+[← voltar ao README](../README.md)
+
 A **ponte** é a API que fica entre o site e o worker. O worker roda num computador pessoal, sem IP fixo e sem porta aberta, então ele **conecta para fora** na ponte, e o site também conecta nela. A ponte recebe os visitantes, controla a fila e repassa as mensagens.
 
 ```
