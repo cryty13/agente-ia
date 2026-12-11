@@ -34,29 +34,7 @@ O site fala com o agente por uma **ponte**: uma API na internet que recebe os vi
 
 ### O caminho de uma pergunta
 
-```
-navegador ──wss──► ponte (sua API) ◄──wss── worker (Mac) ──► agente
-  (site)            fila, limites,           relay.go          │
-                    repasse                  (conecta para fora)▼
-                                                     1. PORTEIRO: é sobre o Willian?
-                                                        FORA / PRIVADO → resposta pronta (fim)
-                                                               │ DENTRO
-                                                               ▼
-                                                     2. CONTEXTO: regras + conhecimento
-                                                        (inteiro, ou só os trechos do RAG)
-                                                        + memória da conversa + pergunta
-                                                               │
-                                                               ▼
-                                                     3. LOOP: o modelo responde em texto
-                                                        ou pede uma ferramenta → o código
-                                                        executa → o modelo vê o resultado
-                                                        (no máximo 4 voltas)
-                                                               │
-                                                               ▼
-                                                     4. SAÍDA: limpeza (sem emoji/markdown),
-                                                        streaming palavra por palavra,
-                                                        memória, trace
-```
+![O caminho de uma pergunta: do navegador à ponte, do worker ao agente, com o formulário do recado, o porteiro, o contexto, o loop com ferramentas e a saída](docs/fluxo-de-uma-pergunta.png)
 
 O modelo **nunca executa nada**: ele só pede uma ferramenta, e quem executa, valida e decide se pode é o código.
 
@@ -100,6 +78,7 @@ agente-ia/
 │   ├── montagem/             liga as peças a partir da config
 │   └── config/               variáveis de ambiente (todas com padrão)
 │
+├── docs/                     imagens do README
 ├── conhecimento.exemplo/     modelo da base de conhecimento, para preencher
 ├── conhecimento/             a base de verdade (fora do git)
 ├── evals/
